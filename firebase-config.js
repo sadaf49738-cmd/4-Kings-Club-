@@ -1,11 +1,9 @@
-// Paste your Firebase Web App config values below.
-// Firebase Console → Project settings → Your apps → SDK setup and configuration.
 window.FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  databaseURL: "https://PASTE_DATABASE_NAME-default-rtdb.firebaseio.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyDAHrhYY6r2ltJCBvPXZe0M5K8zILRWksc",
+  authDomain: "kings-club-c8384.firebaseapp.com",
+  databaseURL: "https://kings-club-c8384-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "kings-club-c8384",
+  storageBucket: "kings-club-c8384.firebasestorage.app",
+  messagingSenderId: "732587945742",
+  appId: "1:732587945742:web:9e3f4a270c76e65682b15f"
 };
