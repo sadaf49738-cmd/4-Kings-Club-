@@ -93,6 +93,13 @@ select{width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px soli
 </main>
 <section class="section">
   <div class="section-head"><div><div class="eyebrow">TOURNAMENT MANAGEMENT</div><h2>Admin Tools</h2></div><span class="save-state" id="saveState">● Saved on this device</span></div>
+  <div id="cloudStatus" class="note">Cloud connection: checking configuration…</div>
+  <div class="actions" id="authControls">
+    <input class="field" id="adminEmail" type="email" placeholder="Admin email" autocomplete="username" style="width:min(240px,100%)">
+    <input class="field" id="adminPassword" type="password" placeholder="Password" autocomplete="current-password" style="width:min(200px,100%)">
+    <button class="action primary" id="loginBtn">Admin Login</button>
+    <button class="action" id="logoutBtn" style="display:none">Logout</button>
+  </div>
   <div class="actions">
     <button class="action primary" id="exportBtn">⬇ Export Tournament Data</button>
     <button class="action" id="importBtn">⬆ Import Data</button>
@@ -104,6 +111,10 @@ select{width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px soli
 </section>
 <div class="footer">4 KINGS CLUB • ONE CHAMPION • ONE LEGEND</div>
 </div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
 <script>
 const PLAYERS={
  A:["Minhaz","Raihan","Pujon","Akib","Safuan","Awsaf"],
@@ -116,10 +127,41 @@ const FIXTURES=[
  ["A",4,"D",3],["B",3,"C",1],["C",2,"B",4],["D",1,"A",2]
 ];
 const STORE="4kingsclub_tournament_v1";
-let state=loadState(),activeGroup="A";
+let state=loadState(),activeGroup="A",db=null,auth=null,currentUser=null,cloudReady=false,remoteApplying=false;
 function freshState(){return {groups:Object.fromEntries(Object.entries(PLAYERS).map(([g,names])=>[g,names.map(name=>({name,score:0,points:0}))])),winners:{}}}
 function loadState(){try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&s.groups&&s.winners)return s}catch(e){}return freshState()}
-function save(){localStorage.setItem(STORE,JSON.stringify(state));const el=document.getElementById("saveState");if(el)el.textContent="● Saved on this device"}
+function save(){localStorage.setItem(STORE,JSON.stringify(state));const el=document.getElementById("saveState");if(el)el.textContent=cloudReady&&currentUser?"● Live cloud sync enabled":"● Saved on this device";if(cloudReady&&currentUser&&!remoteApplying)db.ref("tournament").set(state).catch(e=>setCloudStatus("Cloud save failed: "+e.message))}
+function setCloudStatus(msg){const el=document.getElementById("cloudStatus");if(el)el.textContent=msg}
+function refreshPermissions(){
+ const admin=!!currentUser;
+ document.querySelectorAll("#standingsBody input, [data-winner]").forEach(el=>{el.disabled=!admin});
+ document.getElementById("loginBtn").style.display=admin?"none":"inline-block";
+ document.getElementById("logoutBtn").style.display=admin?"inline-block":"none";
+ document.getElementById("adminEmail").style.display=admin?"none":"inline-block";
+ document.getElementById("adminPassword").style.display=admin?"none":"inline-block";
+}
+function initCloud(){
+ if(!window.FIREBASE_CONFIG||!window.FIREBASE_CONFIG.apiKey||String(window.FIREBASE_CONFIG.apiKey).includes("PASTE_")){
+   setCloudStatus("Cloud not configured yet. Follow README to connect your Firebase project. Local preview still works.");
+   return;
+ }
+ try{
+   firebase.initializeApp(window.FIREBASE_CONFIG);auth=firebase.auth();db=firebase.database();cloudReady=true;
+   auth.onAuthStateChanged(user=>{
+     currentUser=user;setCloudStatus(user?"Connected to shared tournament cloud • Admin signed in":"Connected to shared tournament cloud • Public view (admin login required to edit)");
+     db.ref("tournament").on("value",snap=>{
+       const value=snap.val();if(value&&value.groups&&value.winners){remoteApplying=true;state=value;localStorage.setItem(STORE,JSON.stringify(state));renderGroups();renderBracket();remoteApplying=false;}
+       else if(user){db.ref("tournament").set(state);}
+     });
+     renderGroups();renderBracket();refreshPermissions();
+   });
+ }catch(e){setCloudStatus("Firebase setup error: "+e.message)}
+}
+document.addEventListener("DOMContentLoaded",()=>{
+ document.getElementById("loginBtn").onclick=async()=>{try{await auth.signInWithEmailAndPassword(document.getElementById("adminEmail").value,document.getElementById("adminPassword").value)}catch(e){alert("Admin login failed: "+e.message)}};
+ document.getElementById("logoutBtn").onclick=()=>auth.signOut();
+});
+
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function ranking(g){return [...state.groups[g]].sort((a,b)=>(Number(b.points)||0)-(Number(a.points)||0)||(Number(b.score)||0)-(Number(a.score)||0)||PLAYERS[g].indexOf(a.name)-PLAYERS[g].indexOf(b.name))}
 function seed(g,n){return ranking(g)[n-1]?.name||""}
@@ -127,7 +169,7 @@ function renderGroupButtons(){document.getElementById("groupButtons").innerHTML=
 function renderGroups(){
  renderGroupButtons();document.getElementById("activeGroupTitle").textContent="Group "+activeGroup;
  document.getElementById("standingsBody").innerHTML=ranking(activeGroup).map((p,i)=>`<tr><td class="rank ${i<4?"qual":""}">${i+1}${i<4?" ★":""}</td><td class="player">${esc(p.name)}</td><td><input class="field" type="number" min="0" step="1" inputmode="numeric" aria-label="${esc(p.name)} score" data-player="${esc(p.name)}" data-field="score" value="${Number(p.score)||0}"></td><td><input class="field" type="number" min="0" step="1" inputmode="numeric" aria-label="${esc(p.name)} points" data-player="${esc(p.name)}" data-field="points" value="${Number(p.points)||0}"></td></tr>`).join("");
- document.querySelectorAll("#standingsBody input").forEach(inp=>inp.addEventListener("input",()=>{const p=state.groups[activeGroup].find(x=>x.name===inp.dataset.player);p[inp.dataset.field]=Math.max(0,Number(inp.value)||0);save();renderGroups();renderBracket()}));
+ document.querySelectorAll("#standingsBody input").forEach(inp=>{inp.disabled=!currentUser;inp.addEventListener("input",()=>{if(!currentUser)return;const p=state.groups[activeGroup].find(x=>x.name===inp.dataset.player);p[inp.dataset.field]=Math.max(0,Number(inp.value)||0);save();renderGroups();renderBracket()})});
  document.getElementById("qualifiers").innerHTML=["A","B","C","D"].map(g=>`<div class="qual-card"><h3>♛ GROUP ${g}</h3>${ranking(g).slice(0,4).map((p,i)=>`<div class="qual-row"><span class="seed">${i+1}</span><b>${esc(p.name)}</b><span style="margin-left:auto;color:#c5ad73;font-size:11px">${Number(p.points)||0} pts</span></div>`).join("")}</div>`).join("");
 }
 function validWinner(key,players){return players.includes(state.winners[key])?state.winners[key]:""}
@@ -151,7 +193,7 @@ function renderBracket(){
  document.getElementById("sf").innerHTML=s.map((p,i)=>matchHTML("s"+i,"SEMI FINAL "+(i+1),p)).join("");
  document.getElementById("finalMatch").innerHTML=matchHTML("final","GRAND FINAL",f);
  document.getElementById("championName").textContent=champ||"TO BE DECIDED";
- document.querySelectorAll("[data-winner]").forEach(sel=>sel.addEventListener("change",()=>{state.winners[sel.dataset.winner]=sel.value;save();renderBracket()}));
+ document.querySelectorAll("[data-winner]").forEach(sel=>{sel.disabled=!currentUser;sel.addEventListener("change",()=>{if(!currentUser)return;state.winners[sel.dataset.winner]=sel.value;save();renderBracket()})});
 }
 function showTab(tab){document.getElementById("groupsView").classList.toggle("hidden",tab!=="groups");document.getElementById("knockoutView").classList.toggle("hidden",tab!=="knockout");document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
@@ -161,8 +203,8 @@ document.getElementById("exportBtn").onclick=()=>{const blob=new Blob([JSON.stri
 document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
 document.getElementById("importFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const s=JSON.parse(await file.text());if(!s.groups||!s.winners)throw new Error();for(const g of ["A","B","C","D"]){if(!Array.isArray(s.groups[g])||s.groups[g].length!==6)throw new Error();}state=s;save();renderGroups();renderBracket();alert("Tournament data imported successfully!")}catch(err){alert("Invalid tournament data file.")}e.target.value=""};
 document.getElementById("printBtn").onclick=()=>window.print();
-document.getElementById("resetBtn").onclick=()=>{if(confirm("Reset all scores, points and match winners? This cannot be undone.")){state=freshState();save();renderGroups();renderBracket();showTab("groups")}};
-renderGroups();renderBracket();
+document.getElementById("resetBtn").onclick=()=>{if(!currentUser){alert("Admin login required.");return}if(confirm("Reset all scores, points and match winners? This cannot be undone.")){state=freshState();save();renderGroups();renderBracket();showTab("groups")}};
+renderGroups();renderBracket();initCloud();
 </script>
 </body>
 </html>

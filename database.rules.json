@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "tournament": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'PASTE_ADMIN_UID'"
+    }
+  }
+}
