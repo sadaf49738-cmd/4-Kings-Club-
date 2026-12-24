@@ -36,13 +36,13 @@ h1{font-family:Georgia,serif;font-size:clamp(38px,7vw,76px);line-height:.95;marg
 table{width:100%;border-collapse:collapse;min-width:470px}th{font-size:10px;letter-spacing:.1em;color:#d7b75e;background:#201909;padding:11px 8px;text-align:left}td{padding:8px;border-top:1px solid #ffffff12;font-size:13px}tr:nth-child(even) td{background:#ffffff05}.rank{font-weight:1000;color:#e7c66e;font-size:15px}.rank.qual{color:#8ee0a8}.player{font-weight:800;white-space:nowrap}.field{width:76px;background:#080c09;border:1px solid #55421f;border-radius:8px;color:#fff2cf;padding:9px 7px;font-size:14px;font-weight:800;outline:none}.field:focus{border-color:var(--gold);box-shadow:0 0 0 2px #f6c64d22}
 .qual-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.qual-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0c120e}.qual-card h3{margin:0 0 9px;color:var(--gold);font-family:Georgia,serif}.qual-row{display:flex;align-items:center;gap:9px;padding:5px 0;border-top:1px solid #ffffff0d;font-size:13px}.seed{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#614414;color:#ffe6a1;font-size:11px;font-weight:1000}.qual-row:nth-child(2) .seed{background:#276d48;color:#d8ffe5}
 .bracket-round{margin:16px 0}.round-title{text-align:center;padding:11px;border:1px solid #a77a2a;border-radius:10px;background:linear-gradient(90deg,#211606,#49300d,#211606);color:var(--gold);font-family:Georgia,serif;font-size:19px;font-weight:900;letter-spacing:.06em}.round-sub{text-align:center;color:#b7a77e;font-size:10px;letter-spacing:.16em;margin:5px 0 12px}
-.match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.match{border:1px solid #5e4925;border-radius:12px;padding:12px;background:linear-gradient(145deg,#171b17,#0b0e0c);min-width:0}.match-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.match-title{font-size:11px;color:var(--gold);font-weight:1000;letter-spacing:.1em}.match-status{font-size:9px;color:#8e9c8e}.versus{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:8px;background:#080b09;border:1px solid #ffffff12;font-size:13px;font-weight:800;min-height:39px}.versus.winner{border-color:#4b9b65;background:#10291b;color:#b9f2c7}.vs{text-align:center;color:#bd9a4c;font-size:9px;font-weight:1000;letter-spacing:.15em;padding:5px}
+.match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.side-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.side-panel{border:1px solid var(--line);border-radius:14px;padding:12px;background:linear-gradient(145deg,#101a13,#0a0e0b)}.side-title{text-align:center;color:var(--gold);font-family:Georgia,serif;font-weight:900;letter-spacing:.12em;margin:2px 0 10px}.side-panel .match-grid{grid-template-columns:1fr}.side-panel .match{padding:10px}.side-panel .round-sub{margin-bottom:9px}.match{border:1px solid #5e4925;border-radius:12px;padding:12px;background:linear-gradient(145deg,#171b17,#0b0e0c);min-width:0}.match-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.match-title{font-size:11px;color:var(--gold);font-weight:1000;letter-spacing:.1em}.match-status{font-size:9px;color:#8e9c8e}.versus{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:8px;background:#080b09;border:1px solid #ffffff12;font-size:13px;font-weight:800;min-height:39px}.versus.winner{border-color:#4b9b65;background:#10291b;color:#b9f2c7}.vs{text-align:center;color:#bd9a4c;font-size:9px;font-weight:1000;letter-spacing:.15em;padding:5px}
 select{width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px solid #624b23;background:#090d0a;color:#f9e8bf;font-weight:700;outline:none}select:focus{border-color:var(--gold)}
 .champion{margin-top:18px;text-align:center;padding:22px 14px;border:1px solid #d7a839;border-radius:18px;background:radial-gradient(circle at 50% 0,#49310e,#15130b 65%);box-shadow:0 0 30px #dca32b20}.trophy{font-size:42px}.champion h2{font-family:Georgia,serif;color:var(--gold);letter-spacing:.12em;margin:5px}.champ-name{font-family:Georgia,serif;font-size:clamp(22px,5vw,34px);font-weight:900;color:#fff4d1;margin:12px 0 0}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.action{border:1px solid var(--line);border-radius:9px;background:#171b16;color:#f4d78d;padding:10px 13px;font-weight:800;cursor:pointer}.action.primary{background:linear-gradient(135deg,#f6d36c,#b87919);color:#1b1205;border:0}.action.danger{color:#ffb2a8;border-color:#8e4037}
 .note{font-size:11px;line-height:1.6;color:#aaa995;margin-top:12px}.save-state{font-size:11px;color:#8ed5a1}.footer{text-align:center;color:#887c60;font-size:10px;letter-spacing:.15em;padding:24px 0 0}
 .hidden{display:none!important}
-@media(max-width:600px){.wrap{width:calc(100% - 18px);padding-top:10px}.hero{padding:24px 10px 19px;border-radius:17px}.ball{width:43px;height:43px;font-size:20px}.ball.eight:after{width:21px;height:21px;font-size:14px}.section{padding:12px}.section h2{font-size:21px}.match-grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:10px 4px}.stat b{font-size:19px}.stat span{font-size:9px}.qual-grid{gap:7px}.qual-card{padding:9px}.group-btn{font-size:12px}.tab{font-size:12px;padding:12px 5px}}
+@media(max-width:600px){.side-grid{grid-template-columns:1fr}.wrap{width:calc(100% - 18px);padding-top:10px}.hero{padding:24px 10px 19px;border-radius:17px}.ball{width:43px;height:43px;font-size:20px}.ball.eight:after{width:21px;height:21px;font-size:14px}.section{padding:12px}.section h2{font-size:21px}.match-grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:10px 4px}.stat b{font-size:19px}.stat span{font-size:9px}.qual-grid{gap:7px}.qual-card{padding:9px}.group-btn{font-size:12px}.tab{font-size:12px;padding:12px 5px}}
 </style>
 </head>
 <body>
@@ -82,10 +82,10 @@ select{width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px soli
 <main id="knockoutView" class="hidden">
   <section class="section">
     <div class="section-head"><div><div class="eyebrow">ROAD TO THE CROWN</div><h2>Knockout Bracket</h2></div><span class="pill">16 PLAYERS</span></div>
-    <p class="hint">Your exact Round of 16 fixtures are fixed. Group ranking updates player names automatically. Select each match winner to advance them.</p>
-    <div class="bracket-round"><div class="round-title">ROUND OF 16</div><div class="round-sub">8 MATCHES • 16 PLAYERS</div><div class="match-grid" id="r16"></div></div>
-    <div class="bracket-round"><div class="round-title">QUARTER FINAL</div><div class="round-sub">4 MATCHES • 8 PLAYERS</div><div class="match-grid" id="qf"></div></div>
-    <div class="bracket-round"><div class="round-title">SEMI FINAL</div><div class="round-sub">2 MATCHES • 4 PLAYERS</div><div class="match-grid" id="sf"></div></div>
+    <p class="hint">Top 4 from each group qualify. Group ranking fills each seed automatically. Select a winner to advance through the same side toward the Grand Final.</p>
+    <div class="bracket-round"><div class="round-title">ROUND OF 16</div><div class="round-sub">8 MATCHES • 16 PLAYERS</div><div class="side-grid"><div class="side-panel"><div class="side-title">♛ LEFT SIDE</div><div class="match-grid" id="r16Left"></div></div><div class="side-panel"><div class="side-title">♛ RIGHT SIDE</div><div class="match-grid" id="r16Right"></div></div></div></div>
+    <div class="bracket-round"><div class="round-title">QUARTER FINAL</div><div class="round-sub">4 MATCHES • 8 PLAYERS</div><div class="side-grid"><div class="side-panel"><div class="side-title">LEFT SIDE</div><div class="match-grid" id="qfLeft"></div></div><div class="side-panel"><div class="side-title">RIGHT SIDE</div><div class="match-grid" id="qfRight"></div></div></div></div>
+    <div class="bracket-round"><div class="round-title">SEMI FINAL</div><div class="round-sub">2 MATCHES • 4 PLAYERS</div><div class="side-grid"><div class="side-panel"><div class="side-title">LEFT SEMI FINAL</div><div class="match-grid" id="sfLeft"></div></div><div class="side-panel"><div class="side-title">RIGHT SEMI FINAL</div><div class="match-grid" id="sfRight"></div></div></div></div>
     <div class="bracket-round"><div class="round-title">GRAND FINAL</div><div class="round-sub">1 MATCH • 2 PLAYERS</div><div class="match-grid" id="finalMatch"></div></div>
     <div class="champion"><div class="trophy">🏆</div><h2>TOURNAMENT CHAMPION</h2><div class="champ-name" id="championName">TO BE DECIDED</div></div>
     <div class="actions"><button class="action" id="backGroups">← Back to Group Stage</button></div>
@@ -123,8 +123,8 @@ const PLAYERS={
  D:["Ifaz","Munna","Bijoy","Tanjim","Farhan","Humaiyun"]
 };
 const FIXTURES=[
- ["A",1,"D",2],["B",2,"C",4],["C",3,"B",1],["D",4,"A",3],
- ["A",4,"D",3],["B",3,"C",1],["C",2,"B",4],["D",1,"A",2]
+ ["A",1,"C",3],["A",2,"C",4],["C",1,"A",3],["C",2,"A",4],
+ ["B",1,"D",3],["B",2,"D",4],["D",1,"B",3],["D",2,"B",4]
 ];
 const STORE="4kingsclub_tournament_v1";
 let state=loadState(),activeGroup="A",db=null,auth=null,currentUser=null,cloudReady=false,remoteApplying=false;
@@ -188,9 +188,12 @@ function renderBracket(){
  const s=[[qw[0],qw[1]],[qw[2],qw[3]]];
  const sw=s.map((p,i)=>validWinner("s"+i,p));
  const f=sw,champ=validWinner("final",f);
- document.getElementById("r16").innerHTML=r.map((p,i)=>matchHTML("r"+i,"MATCH "+(i+1),p)).join("");
- document.getElementById("qf").innerHTML=q.map((p,i)=>matchHTML("q"+i,"QUARTER FINAL "+(i+1),p)).join("");
- document.getElementById("sf").innerHTML=s.map((p,i)=>matchHTML("s"+i,"SEMI FINAL "+(i+1),p)).join("");
+ document.getElementById("r16Left").innerHTML=r.slice(0,4).map((p,i)=>matchHTML("r"+i,"LEFT MATCH "+(i+1),p)).join("");
+ document.getElementById("r16Right").innerHTML=r.slice(4,8).map((p,i)=>matchHTML("r"+(i+4),"RIGHT MATCH "+(i+1),p)).join("");
+ document.getElementById("qfLeft").innerHTML=q.slice(0,2).map((p,i)=>matchHTML("q"+i,"QUARTER FINAL "+(i+1),p)).join("");
+ document.getElementById("qfRight").innerHTML=q.slice(2,4).map((p,i)=>matchHTML("q"+(i+2),"QUARTER FINAL "+(i+3),p)).join("");
+ document.getElementById("sfLeft").innerHTML=matchHTML("s0","LEFT SEMI FINAL",s[0]);
+ document.getElementById("sfRight").innerHTML=matchHTML("s1","RIGHT SEMI FINAL",s[1]);
  document.getElementById("finalMatch").innerHTML=matchHTML("final","GRAND FINAL",f);
  document.getElementById("championName").textContent=champ||"TO BE DECIDED";
  document.querySelectorAll("[data-winner]").forEach(sel=>{sel.disabled=!currentUser;sel.addEventListener("change",()=>{if(!currentUser)return;state.winners[sel.dataset.winner]=sel.value;save();renderBracket()})});
